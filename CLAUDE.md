@@ -1,12 +1,12 @@
-# Инструкции для Claude
+# Instructions for Claude
 
-- Сайт публикуется через GitHub Pages из ветки `main` (папка `/`): https://olegjak.github.io/klava/
-- Работа идёт локально: после изменения открой `index.html` в браузере,
-  чтобы пользователь проверил результат (`start index.html` на Windows, `open index.html` на macOS).
-- После изменения `style.css`, `data.js` или `app.js` увеличь номер `?v=` у ссылок на них в `index.html`,
-  иначе браузер покажет старую версию из кэша.
-- Когда пользователь проверил изменение, отправь его в `main` (`git push origin HEAD:main`),
-  чтобы оно появилось на сайте. Если git недоступен, пользователь загружает файлы в `main` через сайт GitHub.
+- The site is published with GitHub Pages from the `main` branch (folder `/`): https://olegjak.github.io/klava/
+- Work happens locally: after a change, open `index.html` in the browser
+  so the user can check the result (`start index.html` on Windows, `open index.html` on macOS).
+- After changing `style.css`, `data.js` or `app.js`, increase the `?v=` number on their links in `index.html`,
+  otherwise the browser shows the old cached version.
+- Once the user has checked the change, push it to `main` (`git push origin HEAD:main`)
+  so it appears on the site. If git is not available, the user uploads the files to `main` through the GitHub website.
 
 ## Agent skills
 
