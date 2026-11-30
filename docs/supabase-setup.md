@@ -1,82 +1,82 @@
-# Настройка Supabase для Klava
+# Setting up Supabase for Klava
 
-Нужно один раз, чтобы сайт мог хранить ваши модули, прогресс и картинки в облаке и показывать их на телефоне и компьютере.
-Всё делается в браузере, займёт минут 20. Расположение кнопок в панелях Supabase и Google со временем меняется —
-если что-то называется иначе, ищите по смыслу.
+This is needed once, so the site can keep your modules, progress and images in the cloud and show them on both a phone and a computer.
+Everything is done in the browser and takes about 20 minutes. Button locations in the Supabase and Google dashboards change over time:
+if something has a different name, look for the closest match.
 
-Что получится в конце: **адрес проекта** (`https://xxxx.supabase.co`) и **публичный ключ** (anon / publishable key).
-Их можно спокойно прислать в чат: они и так окажутся в коде сайта, а защиту дают правила доступа из `supabase/schema.sql`.
-Пароль базы данных и секрет Google (Client secret) **никому не присылайте**.
+What you get at the end: the **project URL** (`https://xxxx.supabase.co`) and the **public key** (anon / publishable key).
+These are safe to share: they end up in the site's code anyway, and protection comes from the access rules in `supabase/schema.sql`.
+**Never share** the database password or the Google secret (Client secret).
 
-## 1. Проект Supabase
+## 1. Supabase project
 
-1. Зайдите на https://supabase.com и войдите (удобно — через GitHub).
+1. Go to https://supabase.com and sign in (signing in with GitHub is convenient).
 2. **New project**:
    - Name: `klava`
-   - Database password: придумайте и сохраните в менеджере паролей (сайту он не нужен)
-   - Region: ближайший к вам, например *Central EU (Frankfurt)*
-   - тариф Free
-3. Дождитесь, пока проект запустится (1–2 минуты).
+   - Database password: create one and save it in a password manager (the site does not need it)
+   - Region: the closest to you, for example *Central EU (Frankfurt)*
+   - Free plan
+3. Wait until the project starts (1–2 minutes).
 
-## 2. Таблица и правила доступа
+## 2. Table and access rules
 
-1. В проекте слева — **SQL Editor** → **New query**.
-2. Откройте файл [`supabase/schema.sql`](../supabase/schema.sql) из репозитория, скопируйте его целиком, вставьте и нажмите **Run**.
-3. Должно появиться *Success. No rows returned*. Проверка: **Table Editor** → таблица `kv` с замком (RLS включён);
-   **Storage** → бакет `images` с пометкой *Private*.
+1. In the project, on the left: **SQL Editor** → **New query**.
+2. Open [`supabase/schema.sql`](../supabase/schema.sql) from the repository, copy all of it, paste it and click **Run**.
+3. You should see *Success. No rows returned*. To check: **Table Editor** → the `kv` table with a lock icon (RLS is on);
+   **Storage** → the `images` bucket marked *Private*.
 
-## 3. Вход через Google
+## 3. Sign in with Google
 
-### 3.1. Адрес для Google
+### 3.1. Address for Google
 
-В Supabase: **Authentication** → **Sign In / Providers** (или **Providers**) → **Google**.
-Скопируйте оттуда **Callback URL** — вида `https://xxxx.supabase.co/auth/v1/callback`. Вкладку не закрывайте.
+In Supabase: **Authentication** → **Sign In / Providers** (or **Providers**) → **Google**.
+Copy the **Callback URL** from there, it looks like `https://xxxx.supabase.co/auth/v1/callback`. Keep the tab open.
 
-### 3.2. Приложение в Google Cloud
+### 3.2. App in Google Cloud
 
-1. Откройте https://console.cloud.google.com и создайте проект `Klava` (меню выбора проекта вверху → **New project**).
-2. **APIs & Services** → **OAuth consent screen** (в новой панели — **Google Auth Platform**):
-   - App name: `Klava`, support email — ваш;
+1. Open https://console.cloud.google.com and create a project `Klava` (project picker at the top → **New project**).
+2. **APIs & Services** → **OAuth consent screen** (in the new dashboard, **Google Auth Platform**):
+   - App name: `Klava`, support email: yours;
    - Audience / User type: **External**;
-   - статус публикации оставьте **Testing** и в **Test users** добавьте свой Gmail.
-     Так войти через Google сможете только вы — это нам и нужно.
-3. **Credentials** (или **Clients**) → **Create credentials** → **OAuth client ID**:
+   - leave the publishing status as **Testing** and add your Gmail under **Test users**.
+     This way only you can sign in with Google, which is exactly what we need.
+3. **Credentials** (or **Clients**) → **Create credentials** → **OAuth client ID**:
    - Application type: **Web application**, name: `Klava`;
-   - **Authorized JavaScript origins**: `https://olegjak.github.io` и `http://localhost:8765`;
-   - **Authorized redirect URIs**: Callback URL из шага 3.1.
-4. Нажмите **Create** — появятся **Client ID** и **Client secret**.
+   - **Authorized JavaScript origins**: `https://olegjak.github.io` and `http://localhost:8765`;
+   - **Authorized redirect URIs**: the Callback URL from step 3.1.
+4. Click **Create**: the **Client ID** and **Client secret** appear.
 
-### 3.3. Включить Google в Supabase
+### 3.3. Enable Google in Supabase
 
-Вернитесь на вкладку из шага 3.1: включите **Enable Sign in with Google**, вставьте Client ID и Client secret, **Save**.
+Go back to the tab from step 3.1: turn on **Enable Sign in with Google**, paste the Client ID and Client secret, then **Save**.
 
-### 3.4. Куда возвращаться после входа
+### 3.4. Where to return after sign-in
 
 **Authentication** → **URL Configuration**:
 
 - **Site URL**: `https://olegjak.github.io/klava/`
-- **Redirect URLs** → добавьте два адреса:
+- **Redirect URLs** → add two addresses:
   - `https://olegjak.github.io/klava/**`
-  - `http://localhost:8765/**` (для проверки на компьютере до публикации)
+  - `http://localhost:8765/**` (for checking on your computer before publishing)
 
-## 4. Адрес и ключ для сайта
+## 4. URL and key for the site
 
-**Project Settings** (шестерёнка) → **API** (или **Data API** / **API Keys**):
+**Project Settings** (gear icon) → **API** (or **Data API** / **API Keys**):
 
-- **Project URL** — `https://xxxx.supabase.co`;
-- **anon public** key (в новых проектах — **Publishable key**, начинается с `sb_publishable_`).
+- **Project URL**: `https://xxxx.supabase.co`;
+- **anon public** key (in new projects, **Publishable key**, starting with `sb_publishable_`).
 
-Пришлите оба значения в чат.
+Send both values to the chat with the coding agent, so they can be added to the site.
 
-## 5. Закрыть регистрацию — после первого входа
+## 5. Close sign-ups after the first sign-in
 
-Сейчас войти может только ваш Gmail (Google-приложение в режиме Testing). Чтобы никто не мог завести аккаунт
-другим способом, регистрацию новых пользователей отключаем — но **только после того, как вы один раз войдёте**
-на сайте (это будет в задаче #13), иначе не сможете создать свой аккаунт:
+Right now only your Gmail can sign in (the Google app is in Testing mode). To make sure nobody can create an account
+another way, sign-ups for new users are turned off, but **only after you have signed in once**
+on the site (that is task #13), otherwise you will not be able to create your own account:
 
-**Authentication** → **Sign In / Providers** → выключить **Allow new users to sign up** → **Save**.
+**Authentication** → **Sign In / Providers** → turn off **Allow new users to sign up** → **Save**.
 
-## Если проект «заснул»
+## If the project "fell asleep"
 
-Бесплатный проект Supabase останавливается после 7 дней без активности. Сайт тогда покажет, что сервер недоступен.
-Зайдите на https://supabase.com/dashboard, откройте проект и нажмите **Restore** / **Resume** — через пару минут всё работает.
+A free Supabase project is paused after 7 days without activity. The site then shows that the server is unavailable.
+Go to https://supabase.com/dashboard, open the project and click **Restore** / **Resume**: everything works again in a couple of minutes.
