@@ -1,56 +1,63 @@
-# Klava — английский через набор текста
+# Klava: learn English by typing
 
-Клавиатурный тренажёр для изучения английского: печатаешь английские слова и фразы и сразу видишь их перевод.
+**🔗 Open: https://olegjak.github.io/klava/**
 
-## Возможности
+A typing trainer for learning English: you type English words and phrases and see their translation right away. It also has flashcards, a learn mode, tests and spaced repetition. The interface is in Russian, because the app is made for Russian speakers learning English.
 
-- Главная с папками и недавними модулями, страница папки, страница модуля со списком карточек и кнопкой «Набор». У каждого экрана свой адрес (`#/`, `#/folder/…`, `#/module/…`, `#/module/…/type`, `#/custom`), работают «Назад» и закладки
-- Свои папки и модули: создать, переименовать, перенести, удалить. В редакторе модуля карточки сохраняются сами: термин, определение (подставляется переводом, если пусто), пример с переводом, объяснение; карточки можно переставлять и удалять. Встроенные модули не редактируются. Всё хранится в браузере
-- «Мои слова» — обычный свой модуль в папке «Своё»: его можно править, дополнять импортом, а карточки переносить в другие свои модули (в редакторе карточки: «Перенести в модуль»). Удалить его нельзя
-- Встроенный модуль можно скрыть (он уйдёт в свёрнутый блок «Скрытые модули» внизу папки, оттуда его можно вернуть) или скопировать в свои и править копию; оригинал не меняется
-- Режим «Карточки»: направление «англ → рус» или «рус → англ», «Перемешать», переворот кликом, пробелом или касанием (на обороте — пример и объяснение), «Знаю / Не знаю» кнопками или стрелками ← →, озвучка термина, в конце — итог и «Повторить незнакомые»
-- Режим «Заучивание»: раунды до 7 карточек — сначала выбор из 4 вариантов (клавиши 1–4), потом ввод ответа; карточка освоена после двух верных вводов подряд, ошибка возвращает её на выбор. Проверка не придирается к регистру, знакам, лишним пробелам и «ё»; подходит любой вариант через запятую, «;» или «/», текст в скобках необязателен; одна опечатка — «почти». После ответа — пример и объяснение, «Я был прав» засчитывает ответ
-- Интервальное повторение (коробки Лейтнера): каждый ответ в любом режиме записывается по направлению («Карточки» и «Заучивание» — выбранное, набор, диктант и перевод на английский — «рус → англ»). Верный ответ в срок — следующая коробка, повтор через 1, 3, 7, 14, 30 дней; верный до срока коробку не меняет; неверный — коробка 1, повтор завтра. Слово выучено, когда оба направления в коробке 3+. На странице модуля — «выучено X%», «ждут повторения» и точка состояния у каждой карточки
-- Режим «Тест»: число вопросов, направление и типы (выбор из вариантов, верно / неверно, ввод ответа), все вопросы на одной странице, в конце — оценка и разбор (ошибки первыми). Ввод проверяется так же мягко, как в заучивании; ответы идут в повторение
-- Подбор пар: до 6 пар терминов и переводов на время, ошибка — плюс секунда, личный рекорд по модулю; работает мышью и касанием, верные пары идут в повторение
-- Главная со статистикой: 🔥 серия дней подряд, ответы сегодня, выученные слова; полоска «выучено» на плитках модулей. Карточки можно смахивать: вправо — «знаю», влево — «не знаю». Конфетти за хороший результат, всплывающие уведомления о действиях
-- «Повторить сегодня»: на главной — сколько слов из всех модулей ждут повторения; экран #/today со списком (самые просроченные первыми, скрытые модули не участвуют) и выбором режима: карточки, заучивание, набор. У папок и модулей — «ждут: N»
-- На телефоне и планшете без мыши режимы набора скрыты, карточки удобно листать одной рукой
-- Импорт: вставьте экспорт из Quizlet, столбцы из таблицы или любой список, выберите разделители (Tab, запятая, точка с запятой, тире, свой), посмотрите предпросмотр с повторами и неразобранными строками и сохраните в новый или свой модуль. Пустые определения заполняются переводом
-- Под фразой — объяснение «почему так»: тип conditional, выбор времени, used to / be used to, предлоги, значения фразовых глаголов (можно выключить в настройках). Объяснения лежат в `NOTES` в `data.js`, а у фразы урока третий элемент — ключ из `NOTES` или готовый текст
-- Уроки в меню по группам: слова трёх уровней (по одному слову в строке) и неправильные глаголы; фразы по уровню (A1, B1, B2); грамматика (Conditionals, Present Perfect, Passive Voice, Reported Speech, Modal verbs, Used to / be used to, «Какое время выбрать»); фразовые глаголы (словарь; get; take и put; look, come, go; разные); ситуации (аэропорт и самолёт, вокзал, кафе, отель, магазин, врач, город); Make / Do (выражения, предложения, фразовые глаголы); выражения (break, change, turn, draw, cut; наречные выражения); «Мои слова» и «Свой текст»
-- Режим «Свой текст»: вставьте любой английский текст и печатайте его
-- Перевод текущей фразы или слова, озвучка (Ctrl+Space)
-- Ctrl — выделить слово под курсором и показать предложение с ним и перевод предложения; Ctrl ещё раз — сохранить слово в модуль «Мои слова» с переводом и примером — фразой, в которой оно встретилось. Примеры берутся из фраз уроков, а если там нет — из базы Tatoeba; перевод слов не из уроков — из Google Переводчика (нужен интернет)
-- Отдельная строка ввода над образцом: набранный текст не накладывается на текст, который нужно набрать
-- Виртуальная клавиатура с зонами пальцев; её можно скрыть (Ctrl+K)
-- Наведите мышь на слово или выделите слово/фразу — появится панель: 🔊 произнести, «+ В словарь» (в модуль «Мои слова», с переводом и примером), «Ещё фразы» (до 5 предложений с этим словом и переводом)
-- Режим «Диктант»: фраза только звучит, её нужно набрать на слух и нажать Enter — снизу появится правильная строка, пропущенное выделено, лишнее зачёркнуто (регистр и знаки препинания не учитываются)
-- Режим «Перевод на английский»: видна только русская фраза, её нужно набрать по-английски и нажать Enter — проверка как в диктанте
-- В диктанте и в режиме «Не исправлять ошибки» курсор можно двигать стрелками ←/→, Home/End или кликом мыши в поле ввода; набранная буква встаёт на место курсора
-- В конце строки на следующую переходят пробелом или Enter
-- Режим «Хардкор»: Backspace или Delete стирает всю строку, набирать её приходится заново
-- Опция «Не исправлять ошибки автоматически»: неверная буква остаётся в строке, курсор идёт дальше, исправить можно Backspace; ошибка всё равно засчитывается
-- Скорость (знаков в минуту), точность, ошибки, личный рекорд
-- Светлая и тёмная тема
-- Предупреждение, если включена русская раскладка
+## Features
 
-## Запуск
+- Home page with folders and recent modules, a folder page, and a module page with the list of cards and a "Type" button. Every screen has its own address (`#/`, `#/folder/…`, `#/module/…`, `#/module/…/type`, `#/custom`), so Back and bookmarks work
+- Your own folders and modules: create, rename, move, delete. In the module editor cards save automatically: term, definition (filled with the translation if left empty), example with translation, explanation; cards can be reordered and deleted. Built-in modules are read-only
+- "My words" is a regular module of your own in the "Own" folder: you can edit it, add to it by import, and move cards to your other modules ("Move to module" in the card editor). It cannot be deleted
+- A built-in module can be hidden (it goes to a collapsed "Hidden modules" block at the bottom of the folder, where you can restore it) or copied to your own modules so you can edit the copy; the original stays unchanged
+- **Flashcards** mode: direction English → Russian or Russian → English, shuffle, flip by click, Space or tap (the back shows the example and explanation), "Know / Don't know" with buttons or the ← → keys, the term read aloud, and at the end a summary and "Repeat unknown"
+- **Learn** mode: rounds of up to 7 cards. First a choice of 4 options (keys 1–4), then typing the answer; a card is mastered after two correct typed answers in a row, and a mistake sends it back to the choice step. The check ignores case, punctuation, extra spaces and "ё"; any variant separated by a comma, ";" or "/" is accepted, and text in brackets is optional; one typo counts as "almost". After the answer you see the example and explanation, and "I was right" accepts the answer
+- Spaced repetition (Leitner boxes): every answer in every mode is recorded for its direction (Flashcards and Learn use the selected one; typing, dictation and translation into English count as Russian → English). A correct answer on time moves the card to the next box, with reviews after 1, 3, 7, 14 and 30 days; a correct answer before it is due keeps the box; a wrong answer moves the card to box 1 and schedules it for tomorrow. A word is learned when both directions are in box 3 or higher. The module page shows "learned X%", "due for review" and a status dot on each card
+- **Test** mode: number of questions, direction and question types (multiple choice, true / false, typed answer), all questions on one page, and at the end a score and a review with mistakes first. Typed answers are checked as leniently as in Learn; answers feed the spaced repetition
+- **Match**: up to 6 pairs of terms and translations against the clock, each mistake adds a second, a personal record per module; works with a mouse and touch, and correct pairs feed the spaced repetition
+- Home page stats: 🔥 streak of days in a row, answers today, words learned; a "learned" bar on module tiles. Cards can be swiped: right for "know", left for "don't know". Confetti for a good result, toast notifications for actions
+- "Review today": the home page shows how many words from all modules are due; the #/today screen lists them (most overdue first, hidden modules excluded) and lets you pick a mode: flashcards, learn or typing. Folders and modules show "due: N"
+- On phones and tablets without a mouse the typing modes are hidden, and cards are easy to flip through with one hand
+- Import: paste a Quizlet export, columns from a spreadsheet or any list, choose separators (Tab, comma, semicolon, dash or your own), check the preview with duplicates and unparsed lines, and save to a new module or one of your own. Empty definitions are filled with the translation
+- Under a phrase there is a "why it is like this" explanation: type of conditional, choice of tense, used to / be used to, prepositions, meanings of phrasal verbs (can be turned off in settings). Explanations live in `NOTES` in `data.js`, and the third element of a lesson phrase is a key from `NOTES` or ready text
+- Lessons in the menu, by group: words at three levels (one word per line) and irregular verbs; phrases by level (A1, B1, B2); grammar (Conditionals, Present Perfect, Passive Voice, Reported Speech, Modal verbs, Used to / be used to, "Which tense to choose"); phrasal verbs (dictionary; get; take and put; look, come, go; mixed); situations (airport and plane, train station, café, hotel, shop, doctor, city); Make / Do (expressions, sentences, phrasal verbs); expressions (break, change, turn, draw, cut; adverbial expressions); "My words" and "Own text"
+- **Own text** mode: paste any English text and type it
+- Translation of the current phrase or word, text-to-speech (Ctrl+Space)
+- Ctrl selects the word under the cursor and shows a sentence with it and the sentence's translation; Ctrl again saves the word to "My words" with its translation and an example, the phrase where it appeared. Examples come from the lesson phrases, or from the Tatoeba database if there are none; words that are not in the lessons are translated with Google Translate (needs internet)
+- A separate input line above the sample, so the typed text does not overlap the text to type
+- A virtual keyboard with finger zones; it can be hidden (Ctrl+K)
+- Hover over a word or select a word or phrase to get a panel: 🔊 pronounce, "+ To dictionary" (to "My words", with translation and example), "More phrases" (up to 5 sentences with this word and their translation)
+- **Dictation** mode: the phrase is only spoken; type it by ear and press Enter. The correct line appears below, with missing parts highlighted and extra ones struck through (case and punctuation are ignored)
+- **Translate into English** mode: only the Russian phrase is shown; type it in English and press Enter, checked the same way as dictation
+- In dictation and in "Don't fix mistakes" mode the cursor can be moved with ←/→, Home/End or a mouse click in the input field; a typed letter goes where the cursor is
+- At the end of a line, Space or Enter moves to the next one
+- **Hardcore** mode: Backspace or Delete erases the whole line, and you have to type it again
+- "Don't fix mistakes automatically" option: a wrong letter stays in the line and the cursor moves on; you can fix it with Backspace, but the mistake still counts
+- Speed (characters per minute), accuracy, mistakes, personal record
+- Light and dark theme
+- A warning when the Russian keyboard layout is on
+- Sign in with Google to keep modules and progress in the cloud (Supabase) and use them on a phone and a computer; without signing in, everything is stored in the browser. The site can be added to the home screen as an app
 
-Сборка не нужна: откройте `index.html` в браузере.
+## Run
 
-## Структура
+No build needed: open `index.html` in a browser. To check Google sign-in locally, run `node scripts/serve.js` and open http://localhost:8765/.
 
-- `index.html` — разметка
-- `style.css` — стили
-- `core.js` — ядро обучения: каталог модулей из уроков, «Мои слова», настройки, нормализация текста и проверка диктанта. Со страницей не работает, хранилище получает снаружи
-- `app.js` — страница тренажёра; уроки, «Мои слова» и настройки берёт из ядра
-- `data.js` — уроки (слова и фразы с переводом); добавлять новые уроки нужно сюда
-- `tests/` — тесты ядра
+## Structure
 
-## Тесты
+- `index.html`: markup
+- `style.css`: styles
+- `core.js`: the learning core: module catalog from lessons, "My words", settings, text normalization and the dictation check. It does not touch the page and gets its storage from outside
+- `cloud.js`: core storage in Supabase, with the same keys as in the browser ([ADR 0001](docs/adr/0001-supabase-key-value-storage.md))
+- `app.js`: the trainer page; takes lessons, "My words" and settings from the core
+- `data.js`: lessons (words and phrases with translations); add new lessons here
+- `icons.js`: interface icons
+- `supabase/schema.sql`: table and access rules; setup steps are in [docs/supabase-setup.md](docs/supabase-setup.md)
+- `scripts/`: local server and home-screen icon generator
+- `tests/`: core tests
 
-Нужен только Node.js, пакеты ставить не надо:
+## Tests
+
+Only Node.js is needed, no packages to install:
 
 ```
 node --test
